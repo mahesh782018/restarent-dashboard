@@ -1,0 +1,8 @@
+import React,{useEffect,useMemo,useState} from "react";
+const sample=[{id:100,orderId:10,date:"2025-10-01",type:"Card",due:9.25,discount:0,tips:0,paid:9.25,status:"Completed"},{id:101,orderId:11,date:"2025-10-01",type:"Cash",due:21.25,discount:0,tips:0,paid:10,status:"Completed"}];
+const td={padding:10,border:"1px solid #ddd"};
+export default function Payments(){const[payments,setPayments]=useState([]);const[loading,setLoading]=useState(true);const[search,setSearch]=useState("");
+useEffect(()=>{setTimeout(()=>{setPayments(sample);setLoading(false)},500)},[]);
+const filtered=useMemo(()=>payments.filter(p=>String(p.orderId).includes(search)||p.type.toLowerCase().includes(search.toLowerCase())),[payments,search]);
+const total=filtered.reduce((a,b)=>a+b.paid,0);
+return <div style={{padding:24,fontFamily:"Segoe UI",background:"#f5f7fb",minHeight:"100vh"}}><h1>Payments</h1><div style={{display:"flex",gap:16,margin:"16px 0"}}><div>Transactions: <b>{filtered.length}</b></div><div>Total Paid: <b>${total.toFixed(2)}</b></div></div><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search" style={{padding:10,marginBottom:16}}/>{loading?<p>Loading...</p>:<table style={{width:"100%",borderCollapse:"collapse"}}><thead><tr>{["Payment ID","Order ID","Date","Type","Due","Discount","Tips","Paid","Status"].map(h=><th key={h} style={td}>{h}</th>)}</tr></thead><tbody>{filtered.map(p=><tr key={p.id}><td style={td}>{p.id}</td><td style={td}>{p.orderId}</td><td style={td}>{p.date}</td><td style={td}>{p.type}</td><td style={td}>${p.due}</td><td style={td}>${p.discount}</td><td style={td}>${p.tips}</td><td style={td}>${p.paid}</td><td style={td}>{p.status}</td></tr>)}</tbody></table>}</div>}

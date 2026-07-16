@@ -140,4 +140,4 @@ def delete_menu_item(id):
 
         return jsonify({
             "error": str(e)
-        }), 500
+        }), 500 

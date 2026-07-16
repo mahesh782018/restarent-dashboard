@@ -64,7 +64,7 @@ def add_payment():
             tips=data["tips"],
             paid=data["paid"],
             status=data["status"]
-        )
+        ) 
 
         db.session.add(payment)
         db.session.commit()

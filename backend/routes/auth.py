@@ -111,4 +111,4 @@ def get_users():
     except Exception as e:
         return jsonify({
             "error": str(e)
-        }), 500
+        }), 500 
